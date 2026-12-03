@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpudBrowser</title>
+
+<style>
+body {
+    background: #0f1119;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    background: #191c28;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+input {
+    background: #292d40;
+    color: white;
+    padding: 14px;
+    width: 65%;
+    border: none;
+    border-radius: 12px;
+}
+
+button {
+    padding: 14px;
+    background: #705cf5;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+<main>
+    <h1>SPUD BROWSER</h1>
+    <input id="address" value="spud://home">
+    <button onclick="browse()">GO</button>
+
+    <h2 id="title">Welcome</h2>
+    <div id="content">Connecting...</div>
+</main>
+
+<script>
+async function browse() {
+    const address = document.getElementById("address")
+        .value.trim().toLowerCase()
+        .replace(/^spud:\/\//, "");
+
+    const title = document.getElementById("title");
+    const content = document.getElementById("content");
+
+    try {
+        const response = await fetch("./pages.json", {
+            cache: "no-cache"
+        });
+
+        if (!response.ok) {
+            throw new Error("Connection failed");
+        }
+
+        const data = await response.json();
+
+        if (Object.hasOwn(data.pages, address)) {
+            title.textContent = data.pages[address].title;
+            content.textContent = data.pages[address].body;
+        } else {
+            title.textContent = "404";
+            content.textContent = "Page unavailable.";
+        }
+    } catch (error) {
+        title.textContent = "Error";
+        content.textContent = error.message;
+    }
+}
+
+document.getElementById("address")
+    .addEventListener("keydown", event => {
+        if (event.key === "Enter") browse();
+    });
+
+browse();
+</script>
+
+</body>
+</html>
