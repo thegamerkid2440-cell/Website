@@ -1,0 +1,21 @@
+
+{
+  "pages": {
+    "home": {
+      "title": "SpudBrowser",
+      "body": "Welcome to SpudBrowser 1.0!"
+    },
+    "games": {
+      "title": "Games",
+      "body": "Explore our latest Roblox games."
+    },
+    "news": {
+      "title": "Latest News",
+      "body": "SpudBrowser is online!"
+    },
+    "help": {
+      "title": "Help Center",
+      "body": "Enter spud://home, spud://games or spud://news."
+    }
+  }
+}
